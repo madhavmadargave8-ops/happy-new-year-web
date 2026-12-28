@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:grid;place-items:center;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#090979,#8e2de2);
+color:white;text-align:center;padding:20px;
+}
+.box{width:100%;max-width:420px}
+h1{color:#ffd700}
+input,button{
+width:100%;padding:15px;margin:10px 0;
+border:0;border-radius:12px;font-size:18px;
+}
+button{background:#ffd700;color:#111;font-weight:bold}
+.card{
+display:none;margin-top:20px;padding:25px;
+border-radius:15px;background:#ffffff22;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎆 Happy New Year 2027 🎆</h1>
+<input id="name" placeholder="अपना नाम लिखें">
+<button onclick="generate()">Generate</button>
+<div class="card" id="result">
+<h2 id="wish"></h2>
+<p style="font-size:18px;line-height:1.9">
+🎉 Dear <span id="wishName"></span> 🎉<br><br>
+आपको और आपके पूरे परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ! ❤️<br><br>
+यह नया साल आपके जीवन में ढेर सारी खुशियाँ लेकर आए। आपके सभी सपने पूरे हों। आपकी हर मेहनत सफलता में बदले। आपको अच्छा स्वास्थ्य, सुख, शांति और समृद्धि मिले। आपका हर दिन नई उम्मीद और मुस्कान से भरा रहे। आप जीवन में खूब तरक्की करें और हमेशा खुश रहें।<br><br>
+आपका आने वाला हर पल खूबसूरत हो। आपके परिवार में हमेशा प्यार और खुशहाली बनी रहे।<br><br>
+🎆 Happy New Year 2027! 🎆
+</p>
+<button onclick="share()">Share Link</button>
+</div>
+</div>
+<script>
+const params=new URLSearchParams(location.search);
+const incoming=params.get("name");
+
+function showWish(name){
+document.getElementById("wishName").textContent=name;
+document.getElementById("wish").textContent="Happy New Year "+name+" ❤️";
+document.getElementById("result").style.display="block";
+}
+
+function generate(){
+const name=document.getElementById("name").value.trim();
+if(!name){alert("पहले नाम लिखें");return;}
+showWish(name);
+}
+
+function share(){
+const name=document.getElementById("name").value.trim();
+const link=location.origin+location.pathname+"?name="+encodeURIComponent(name);
+if(navigator.share){
+navigator.share({title:"Happy New Year 2027",url:link});
+}else{
+prompt("Share Link:",link);
+}
+}
+
+if(incoming){
+document.getElementById("name").value=incoming;
+showWish(incoming);
+}
+</script>
+</body>
+</html>
